@@ -41,10 +41,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const cai=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d||new Date());
 const fm=n=>Number(n).toLocaleString("en"),uid=()=>Math.random().toString(36).slice(2,10);
 const hs=async(i,p)=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(i+":"+p)))].map(b=>b.toString(16).padStart(2,"0")).join("");
-let tm;function toast(m){clearTimeout(tm);let e=$(".t");if(!e){e=document.createElement("div");e.className="t";document.body.append(e)}e.textContent=m;tm=setTimeout(()=>e.remove(),3000)}
+let tm;function toast(m){clearTimeout(tm);let e=$(".t");if(!e){e=document.createElement("div");e.className="t";document.body.append(e)}e.textContent=m;tm=setTimeout(()=>e.remove(),7000)}
 const DD=60000,DM=200000;
 function left(n){const d=cai(),m=d.slice(0,7);let a=n.ud_d==d?+n.ud||0:0,b=n.um_m==m?+n.um||0:0;S.o.forEach(o=>{if(o.nid==n.id){if(o.day==d)a+=o.amt;if(o.month==m)b+=o.amt}});return[n.d-a,n.m-b]}
-async function w(fn,rv){try{await fn()}catch(e){rv&&rv();toast(t("er"));draw()}}
+async function w(fn,rv){try{await fn()}catch(e){rv&&rv();console.error(e);toast(t("er")+((e&&(e.message||e.details))?" - "+String(e.message||e.details).slice(0,90):""));draw()}}
 const SU="https://uabbiyirdvlvpoqckmfs.supabase.co",SK="sb_publishable_9mrVcMB3Vix442IFZ04t0Q_ChateuRT",SB=supabase.createClient(SU,SK);
 const db={doc:p=>{const[t,id]=p.split("/");return{set:async r=>{const{error}=await SB.from(t).insert({id,...r});if(error)throw error},update:async c=>{const{error}=await SB.from(t).update(c).eq("id",id);if(error)throw error},delete:async()=>{const{error}=await SB.from(t).delete().eq("id",id);if(error)throw error}}}};
 const em=async n=>"u"+(await hs("k",n.trim().toLowerCase())).slice(0,20)+"@limit.app";
